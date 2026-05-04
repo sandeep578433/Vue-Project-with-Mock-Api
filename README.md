@@ -23,7 +23,7 @@ All actions are connected to a MockAPI endpoint, so you can practice full CRUD w
 - Axios-based API calls with real request and response handling
 - Instant UI refresh after update and delete actions
 - Confirmation prompt before deleting a record
-- Custom theme and card/table styling through centralized global CSS
+- Modern light theme with responsive glassmorphism navbar and CSS transitions
 
 ## Tech Stack
 
@@ -38,7 +38,7 @@ All actions are connected to a MockAPI endpoint, so you can practice full CRUD w
 
 Base endpoint:
 
-https://69e7502a68208c1debe8a803.mockapi.io/api/employee
+https://69f8cb35f7044aa0103e7e8e.mockapi.io/employees
 
 Employee model fields used in this project:
 
@@ -50,74 +50,76 @@ Employee model fields used in this project:
 
 ## Application Flow
 
-1. The app starts in src/main.js and mounts the Vue app.
+1. The app starts in `src/main.js` and mounts the Vue app.
 2. Router is registered to handle page navigation.
 3. Bootstrap and bootstrap-vue-next are initialized.
-4. Global styles are loaded from src/assets/theme.css.
-5. App.vue renders the navigation bar and route content panel.
+4. Global styles are loaded from `src/assets/theme.css`.
+5. `App.vue` renders the navigation bar (`AppNavbar`) and route content panel.
 6. Each view loads a dedicated component that performs one CRUD operation.
 
 ## Routes
 
-- / -> Home overview
-- /post -> Create employee record
-- /get -> Fetch employee list
-- /put -> Edit employee record
-- /delete -> Remove employee record
+- `/` -> Redirects/Loads Employee list
+- `/employees` -> Fetch and display employee list
+- `/employees/add` -> Create employee record
+- `/employees/edit` -> Edit employee record
+- `/employees/delete` -> Remove employee record
 
 ## Project Structure
 
+```
 src/
-
-- components/
-  - NavBar.vue
-  - PostComp.vue
-  - GetComp.vue
-  - PutComp.vue
-  - DeleteComp.vue
-- views/
-  - HomeView.vue
-  - PostVue.vue
-  - GetData.vue
-  - PutData.vue
-  - DeleteData.vue
-- router/
-  - index.js
-- assets/
-  - theme.css
-- App.vue
-- main.js
+├── layouts/
+│   └── AppNavbar.vue
+├── components/
+│   ├── EmployeeForm.vue
+│   ├── EmployeeTable.vue
+│   ├── EmployeeEditForm.vue
+│   └── EmployeeDeleteTable.vue
+├── views/
+│   ├── EmployeeListView.vue
+│   ├── AddEmployeeView.vue
+│   ├── EditEmployeeView.vue
+│   └── DeleteEmployeeView.vue
+├── router/
+│   └── index.js
+├── assets/
+│   ├── theme.css
+│   └── logo.png
+├── App.vue
+└── main.js
+```
 
 ## CRUD Implementation Summary
 
 ### Create (POST)
 
-- Implemented in PostComp.vue
+- Implemented in `EmployeeForm.vue` (used in `AddEmployeeView.vue`)
 - Uses a form with v-model bindings
-- Sends data with axios.post(...)
+- Sends data with `axios.post(...)`
 - Displays inserted employee response in a table
 
 ### Read (GET)
 
-- Implemented in GetComp.vue
-- Calls axios.get(...) to fetch all employees
+- Implemented in `EmployeeTable.vue` (used in `EmployeeListView.vue`)
+- Calls `axios.get(...)` to fetch all employees
 - Loads data on mounted lifecycle hook
 - Supports manual refresh button
 
 ### Update (PUT)
 
-- Implemented in PutComp.vue
+- Implemented in `EmployeeEditForm.vue` (used in `EditEmployeeView.vue`)
 - Loads all records in table
 - Edit button copies selected row into an editable form
-- Sends updated object with axios.put(.../id)
+- Sends updated object with `axios.put(.../id)`
 - Refreshes list and resets form after success
 
 ### Delete (DELETE)
 
-- Implemented in DeleteComp.vue
+- Implemented in `EmployeeDeleteTable.vue` (used in `DeleteEmployeeView.vue`)
 - Fetches and renders all employee records
 - Uses confirm dialog before deletion
-- Sends axios.delete(.../id)
+- Sends `axios.delete(.../id)`
 - Refreshes list after successful deletion
 
 ## Setup and Run
@@ -148,9 +150,9 @@ npm run lint
 
 ## Deployment Notes
 
-- Build output is generated in the dist folder.
-- For static hosting platforms, serve the dist directory.
-- If using history mode routes on a server, configure fallback to index.html.
+- Build output is generated in the `dist` folder.
+- For static hosting platforms, serve the `dist` directory.
+- If using history mode routes on a server, configure fallback to `index.html`.
 - If style changes do not appear after deploy, clear browser/CDN cache.
 
 ## Why This Project Is Useful
